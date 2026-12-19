@@ -7,7 +7,7 @@ import { SectionLink } from "./section-link";
 const faqs = [
   {
     q: "What does ARK Systems build?",
-    a: "Websites, web applications, and online stores, each designed and coded from scratch. We also record drone footage and set up smart home systems.",
+    a: "Websites, web applications, and online stores, each designed and coded from scratch. Drone footage and smart home setup are available too.",
   },
   {
     q: "Do you use templates?",
@@ -19,19 +19,19 @@ const faqs = [
   },
   {
     q: "How soon will I hear back?",
-    a: "Right away. Your message comes straight to us, not to a ticket queue.",
+    a: "Right away. Your message comes straight to me, not to a ticket queue.",
   },
   {
     q: "What if I want changes?",
-    a: "Ask for them. Revisions aren't capped, and we keep working until the site is right.",
+    a: "Ask for them. Revisions aren't capped, and the work continues until the site is right.",
   },
   {
     q: "I already have a website. Can you redesign it?",
-    a: "Yes. We work with established businesses that want to modernize what they have, as well as people launching their first site.",
+    a: "Yes. Established businesses modernizing what they have are as welcome as people launching a first site.",
   },
   {
     q: "Do you only work with businesses in Sterling Heights?",
-    a: "No. We're based in Sterling Heights, MI and work with businesses here and beyond.",
+    a: "No. ARK Systems is based in Sterling Heights, MI and works with businesses here and beyond.",
   },
 ];
 

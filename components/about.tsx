@@ -53,13 +53,13 @@ export default function About() {
       </div>
 
       <Reveal className="why">
-        <div className="why-intro">
+        <div>
           <h3 className="why-title">What a professional site does for your business.</h3>
           <p className="why-lede">Most customers look you up before they call, visit, or buy. What they find decides whether they do. For a small or mid-size business, that makes the website part of the storefront.</p>
         </div>
         <ol className="why-list">
           {benefits.map((b, i) => (
-            <li key={b.title} className="why-item">
+            <li key={b.title}>
               <span className="why-num" aria-hidden="true">0{i + 1}</span>
               <h4 className="why-name">{b.title}</h4>
               <p className="why-text">{b.text}</p>

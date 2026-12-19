@@ -3,19 +3,19 @@ import { Reveal } from "./reveal";
 const steps = [
   {
     name: "Talk",
-    text: "Tell us about the business, who you want to reach, and what the site has to do. You get a quote before any work starts.",
+    text: "Tell me about the business, who you want to reach, and what the site has to do. You get a quote before any work starts.",
   },
   {
     name: "Design & Build",
-    text: "We design around your brand and build it by hand. No templates, nothing you have to assemble yourself.",
+    text: "Designed around your brand and built by hand. No templates, nothing you have to assemble yourself.",
   },
   {
     name: "Review",
-    text: "You open the working site on your own phone and tell us what to change. We revise until it's right.",
+    text: "You open the working site on your own phone and say what to change. Revisions continue until it's right.",
   },
   {
     name: "Launch",
-    text: "We connect your domain and put the site live. After that you still reach us directly.",
+    text: "Your domain gets connected and the site goes live. After that you still reach me directly.",
   },
 ];
 

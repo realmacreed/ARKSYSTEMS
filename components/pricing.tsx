@@ -49,7 +49,7 @@ export default function Pricing() {
     <section id="pricing">
       <Reveal className="section-header">
         <span className="section-num">{"//"} <span className="seq-num">04</span> / Pricing</span>
-        <h2 className="section-title">Straight Prices.</h2>
+        <h2 className="section-title">What It Costs.</h2>
         <p className="section-sub">Simple sites have a flat starting price. Once a project needs a store or a database, it&apos;s quoted to the job.</p>
       </Reveal>
       <div className="plans">

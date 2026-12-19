@@ -9,31 +9,31 @@ const services = [
     title: "Web Design",
     price: "From $300",
     photo: "web-design-designer-at-screen",
-    desc: "Pixel-perfect interfaces built to convert. We design experiences that reflect your brand, communicate your value, and keep visitors engaged from first scroll to final click.",
+    desc: "Pixel-perfect interfaces built to convert. Every design reflects your brand, communicates your value, and keeps visitors engaged from first scroll to final click.",
   },
   {
     title: "Application Development",
     price: "Custom quote",
     photo: "app-development-code-screen",
-    desc: "Clean, fast, scalable code. Whether it's a marketing site, web app, or custom platform. We build with performance and maintainability at the core. No shortcuts, no bloat.",
+    desc: "Clean, fast, scalable code. Whether it's a marketing site, web app, or custom platform. Built with performance and maintainability at the core. No shortcuts, no bloat.",
   },
   {
     title: "eCommerce Consulting",
     price: "Custom quote",
     photo: "ecommerce-neon-open-sign",
-    desc: "Launch and scale your online store with confidence. Shopify, WooCommerce, or custom builds. We help you pick the right platform, set it up right, and get it selling.",
+    desc: "Launch and scale your online store with confidence. Shopify, WooCommerce, or custom builds. You get help picking the right platform, setting it up right, and getting it selling.",
   },
   {
     title: "Drone Recording",
     price: "Custom quote",
     photo: "drone-city-storm-sky",
-    desc: "Cinematic aerial footage for real estate, events, and promotional content. We handle flight, capture, and delivery. High-resolution video and stills that make your project stand out from the ground up.",
+    desc: "Cinematic aerial footage for real estate, events, and promotional content. Flight, capture, and delivery are all handled. High-resolution video and stills that make your project stand out from the ground up.",
   },
   {
     title: "Smart Home Setup",
     price: "Custom quote",
     photo: "smart-home-apartment-city-view",
-    desc: "Full smart home installation and integration. Lighting, climate, and automation, all configured to work together seamlessly. We set it up, walk you through it, and make sure everything just works.",
+    desc: "Full smart home installation and integration. Lighting, climate, and automation, all configured to work together seamlessly. It gets set up, walked through with you, and tested until everything just works.",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function Services() {
     <section id="services">
       <Reveal className="section-header">
         <span className="section-num">{"//"} <span className="seq-num">01</span> / Services</span>
-        <h2 className="section-title">What We Do</h2>
+        <h2 className="section-title">What You Get</h2>
         <p className="section-sub">Websites, apps, and online stores, plus drone footage and smart home installs.</p>
       </Reveal>
       <Reveal>

@@ -5,8 +5,8 @@ import { SectionLink } from "./section-link";
 
 const phrases = [
   "You run the business.",
-  "We handle the digital.",
-  "Your vision. Our code.",
+  "The digital side, handled.",
+  "Your vision. Clean code.",
   "Fast. Clean. Built to last.",
   "Sites that actually convert.",
 ];
@@ -87,7 +87,7 @@ export default function Hero() {
           onTouchStart={() => { clearTimeout(touchTimer.current); setFilling(true); }}
           onTouchEnd={() => { touchTimer.current = setTimeout(() => setFilling(false), 600); }}
         >
-          <span className="line-1">We Build</span>
+          <span className="line-1">Built For</span>
           <span ref={visionRef} className={filling ? "line-2 vision-filling" : "line-2"} aria-label="Your Vision.">
             {visionChars.map((ch, i) => (
               <span key={i} className="vc" data-ch={ch === " " ? "\u00A0" : ch} aria-hidden="true">{ch === " " ? "\u00A0" : ch}</span>
@@ -102,7 +102,7 @@ export default function Hero() {
               <SectionLink key={n.label} to="contact" subject={n.subject} className={`chip chip-${n.fx}`}><span className="chip-fx" aria-hidden="true" />{n.label}</SectionLink>
             ))}
           </div>
-          <SectionLink to="work" className="starter-alt">Or see our work <span aria-hidden="true">→</span></SectionLink>
+          <SectionLink to="work" className="starter-alt">Or see the work <span aria-hidden="true">→</span></SectionLink>
         </div>
       </div>
     </section>

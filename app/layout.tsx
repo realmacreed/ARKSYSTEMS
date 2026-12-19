@@ -9,7 +9,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], v
 const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-chakra", display: "swap" });
 
 const description =
-  "ARK Systems LLC builds high-performance websites, web applications, and online stores for businesses across Sterling Heights, MI and beyond. We also offer drone recording and smart home setup.";
+  "ARK Systems LLC builds high-performance websites, web applications, and online stores for businesses across Sterling Heights, MI and beyond. Drone recording and smart home setup are available too.";
 
 const TITLE = "ARK Systems";
 
