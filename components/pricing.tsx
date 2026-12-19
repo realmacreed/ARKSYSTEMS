@@ -1,8 +1,5 @@
-"use client";
-
-import Link from "next/link";
 import { Reveal } from "./reveal";
-import { startProject } from "@/lib/scroll";
+import { SectionLink } from "./section-link";
 
 const plans = [
   {
@@ -62,7 +59,7 @@ export default function Pricing() {
             <p className="plan-tagline">{p.tagline}</p>
             <p className="plan-price">{p.from && <span className="plan-from">From</span>}{p.price}</p>
             <p className="plan-note">{p.note}</p>
-            <Link href="/contact" prefetch={false} className="btn-primary plan-cta" onClick={e => startProject(e, p.subject)}>{p.cta}</Link>
+            <SectionLink to="contact" subject={p.subject} className="btn-primary plan-cta">{p.cta}</SectionLink>
             <ul className="plan-list">
               {p.includes.map(line => <li key={line}>{line}</li>)}
             </ul>

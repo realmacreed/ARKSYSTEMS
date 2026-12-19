@@ -1,18 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
-import { navTo, goTo } from "@/lib/scroll";
+import { navTo } from "@/lib/scroll";
+import { SECTIONS } from "@/lib/site";
 import { LogoMark } from "./logo-mark";
+import { SectionLink } from "./section-link";
 
-const links = [
-  { id: "services", label: "Services" },
-  { id: "work", label: "Work" },
-  { id: "process", label: "Process" },
-  { id: "pricing", label: "Pricing" },
-  { id: "about", label: "About" },
-  { id: "faq", label: "FAQ" },
-];
+// Contact is reached through the "Get a Quote" button, so it has no link of its own.
+const links = SECTIONS.filter(s => s.id !== "contact");
 
 const pathId = () => window.location.pathname.replace(/^\/+|\/+$/g, "");
 
@@ -58,29 +53,26 @@ export default function Nav() {
     };
   }, [open]);
 
-  function nav(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
-    goTo(e, id);
-    setOpen(false);
-  }
+  const close = () => setOpen(false);
 
   return (
     <>
       <nav className={scrolled || open ? "is-scrolled" : undefined}>
-        <Link href="/" onClick={e => nav(e, "")} className="nav-logo" aria-label="ARK Systems, back to top">
+        <SectionLink to="" onNavigate={close} className="nav-logo" aria-label="ARK Systems, back to top">
           <LogoMark className="logo-mark" />
           <span className="nav-word">
             ARK <span className="blue">SYSTEMS</span>
             <span className="glitch-r" aria-hidden="true">ARK SYSTEMS</span>
             <span className="glitch-b" aria-hidden="true">ARK SYSTEMS</span>
           </span>
-        </Link>
+        </SectionLink>
         <ul className="nav-links">
           {links.map(({ id, label }) => (
             <li key={id}>
-              <a href={"/" + id} onClick={e => nav(e, id)} aria-current={active === id ? "true" : undefined}>{label}</a>
+              <SectionLink to={id} onNavigate={close} aria-current={active === id ? "true" : undefined}>{label}</SectionLink>
             </li>
           ))}
-          <li><Link href="/contact" prefetch={false} onClick={e => nav(e, "contact")} className="btn-nav">Get a Quote</Link></li>
+          <li><SectionLink to="contact" onNavigate={close} className="btn-nav">Get a Quote</SectionLink></li>
         </ul>
         <button
           type="button"
@@ -96,11 +88,11 @@ export default function Nav() {
 
       <div id="mobileMenu" className={open ? "mobile-menu is-open" : "mobile-menu"} inert={!open}>
         {links.map(({ id, label }, i) => (
-          <a key={id} href={"/" + id} onClick={e => nav(e, id)} className="menu-link">
+          <SectionLink key={id} to={id} onNavigate={close} className="menu-link">
             <span className="menu-num">0{i + 1}</span>{label}
-          </a>
+          </SectionLink>
         ))}
-        <Link href="/contact" prefetch={false} onClick={e => nav(e, "contact")} className="btn-primary menu-cta">Get a Quote</Link>
+        <SectionLink to="contact" onNavigate={close} className="btn-primary menu-cta">Get a Quote</SectionLink>
       </div>
     </>
   );

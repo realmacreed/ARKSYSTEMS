@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Reveal } from "./reveal";
-import { LetsTalkLink } from "./lets-talk-link";
+import { SectionLink } from "./section-link";
 
 const faqs = [
   {
@@ -46,7 +46,7 @@ export default function Faq() {
             <h2 className="section-title">Good Questions.</h2>
             <p className="section-sub">Short answers to what people ask first. Anything else, just ask.</p>
           </div>
-          <LetsTalkLink />
+          <SectionLink to="contact" className="btn-primary">Let&apos;s Talk</SectionLink>
         </Reveal>
         <Reveal delay={100}>
           {faqs.map((f, i) => (

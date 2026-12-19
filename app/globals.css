@@ -586,8 +586,6 @@ section {
   white-space: nowrap;
 }
 .work-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-.work-card-pending .work-dot { background: var(--ark-muted); box-shadow: none; }
-.work-card-pending .work-link { color: var(--ark-muted); }
 .work-card-open .work-dot { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); animation: blink 1.6s step-end infinite; }
 .work-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .tag { font-family: var(--font-jetbrains), monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); background: var(--blue-dim); padding: 0.2rem 0.55rem; border: 1px solid rgb(var(--blue-rgb) / 0.18); }

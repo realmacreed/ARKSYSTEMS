@@ -12,10 +12,10 @@ The site for ARK Systems LLC, live at https://ark-techsystems.com.
 
 - `app/layout.tsx`: fonts, metadata, viewport.
 - `app/page.tsx`: puts the sections in order.
-- `app/[section]/page.tsx`: builds the same page at `/services`, `/pricing` and the other section addresses, so a refresh or shared link works without a host rewrite. Add new section ids to its list.
-- `components/`: one file per section (hero, services, work, process, pricing, about, faq, contact, footer), plus shared pieces (`reveal`, `spotlight-grid`, `global-ui`, `logo-mark`).
-- `lib/scroll.ts`: `navTo`, `goTo`, and `startProject` (pre-fills the contact form). Every internal link uses these.
-- `lib/site.ts`: business details used in more than one place.
+- `app/[section]/page.tsx`: builds the same page at `/services`, `/pricing` and the other section addresses, so a refresh or shared link works without a host rewrite.
+- `components/`: one file per section (hero, services, work, process, pricing, about, faq, contact, footer), plus shared pieces (`reveal`, `spotlight-grid`, `global-ui`, `logo-mark`, `section-link`).
+- `components/section-link.tsx`: every internal link. It scrolls to a section and keeps the address in step, using `lib/scroll.ts`.
+- `lib/site.ts`: the contact email and `SECTIONS`, the one list of sections that the nav, footer and per-section pages are built from. A new section goes here.
 - `public/photos/`: service photos from StockSnap (CC0), cropped to 960x600 and 640x400 WebP. Keep them out of `public/services/`: a folder with a section's name shadows that section's address.
 - Prices live in `components/pricing.tsx`, `components/services.tsx`, and one answer in `components/faq.tsx`. Change all three together.
 

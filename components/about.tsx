@@ -1,5 +1,5 @@
 import { Reveal } from "./reveal";
-import { LetsTalkLink } from "./lets-talk-link";
+import { SectionLink } from "./section-link";
 
 const stats = [
   { num: "100%", label: "Custom Builds" },
@@ -40,7 +40,7 @@ export default function About() {
             <p>Being small is the point. The person you talk to is the person who designs and builds your site, so nothing gets lost between the first conversation and the finished work. First website or a long-overdue rebuild, it gets the same attention.</p>
             <p>Fast turnaround, direct communication, and no agency overhead. Just solid work at a fair price.</p>
           </div>
-          <LetsTalkLink />
+          <SectionLink to="contact" className="btn-primary">Let&apos;s Talk</SectionLink>
         </Reveal>
         <Reveal delay={150} className="about-stats">
           {stats.map(s => (
