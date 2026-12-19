@@ -368,6 +368,44 @@ nav.is-scrolled::before { opacity: 1; }
 }
 /* The hover state is a layer that fades in over the chip, so pointing at one never redraws the hero. */
 .chip::before { content: ""; position: absolute; inset: -1px; background: rgb(var(--blue-rgb) / 0.14); border: 1px solid var(--blue); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.chip { isolation: isolate; }
+.chip::before { z-index: -1; }
+/* One hover effect per choice, drawn on a spare layer inside the chip. Every one only fades, slides or
+   scales, so pointing at them never redraws the hero. */
+.chip-fx { position: absolute; inset: -1px; z-index: -1; pointer-events: none; }
+.chip-fx::before, .chip-fx::after { content: ""; position: absolute; opacity: 0; }
+
+/* Website: the chip becomes a browser window. A title bar drops in, then the page loads. */
+.chip-web .chip-fx { overflow: hidden; }
+.chip-web .chip-fx::before {
+  top: 0; left: 0; right: 0; height: 9px;
+  background:
+    radial-gradient(circle at 8px 50%, var(--yellow) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 15px 50%, var(--ark-white) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 22px 50%, var(--ark-white) 0 1.6px, transparent 2.2px),
+    rgb(var(--blue-rgb) / 0.45);
+  opacity: 1;
+  transform: translateY(-100%);
+  transition: transform 0.35s var(--ease);
+}
+.chip-web .chip-fx::after { left: 0; right: 0; bottom: 0; height: 2px; background: var(--yellow); opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+
+/* App: a tap ripple spreads from the middle and a phone home bar slides up. */
+.chip-app .chip-fx { overflow: hidden; }
+.chip-app .chip-fx::before { top: 50%; left: 50%; width: 110%; aspect-ratio: 1; margin: -55% 0 0 -55%; border-radius: 50%; background: rgb(var(--blue-rgb) / 0.55); transform: scale(0); }
+.chip-app .chip-fx::after { left: 36%; right: 36%; bottom: 5px; height: 3px; border-radius: 2px; background: var(--ark-white); transform: translateY(6px); transition: opacity 0.25s, transform 0.35s var(--ease); }
+
+/* Store: a shine sweeps across like a product on display, and a sale corner folds in. */
+.chip-store .chip-fx { overflow: hidden; }
+.chip-store .chip-fx::before { top: -20%; bottom: -20%; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.3), transparent); opacity: 1; transform: translateX(-140%) skewX(-20deg); }
+.chip-store .chip-fx::after { top: 0; right: 0; width: 15px; height: 15px; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 1; transform: scale(0); transform-origin: top right; transition: transform 0.3s var(--ease); }
+
+/* Drone: it takes off, a record light blinks and a camera pass scans down. */
+.chip-drone .chip-fx::before { top: 7px; left: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--fail); }
+.chip-drone .chip-fx::after { top: 0; left: 0; right: 0; height: 1px; background: var(--blue); }
+
+/* Smart home: the lights flicker on. */
+.chip-home .chip-fx::before { inset: 0; border: 1px solid var(--yellow); box-shadow: 0 0 18px rgb(var(--yellow-rgb) / 0.45), inset 0 0 16px rgb(var(--yellow-rgb) / 0.16); }
 .chip:active { transform: scale(0.96); }
 .starter-alt { display: inline-block; margin-top: 0.9rem; padding: 0.5rem 0; font-family: var(--font-jetbrains), monospace; font-size: var(--fs-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ark-muted); text-decoration: none; transition: color 0.2s; }
 .starter-alt span { display: inline-block; transition: transform 0.3s var(--ease); }
@@ -783,6 +821,16 @@ body.eagle-active .svc-frame, body.eagle-active .work-card { border-color: var(-
   .btn-primary:hover { background: var(--yellow); transform: translateY(-2px); }
   .chip:hover { transform: translateY(-2px); }
   .chip:hover::before { opacity: 1; }
+  .chip-web:hover .chip-fx::before { transform: none; }
+  .chip-web:hover .chip-fx::after { transform: none; transition: transform 0.7s var(--ease) 0.2s; }
+  .chip-app:hover .chip-fx::before { animation: chip-ripple 0.65s ease-out; }
+  .chip-app:hover .chip-fx::after { opacity: 0.85; transform: none; }
+  .chip-store:hover .chip-fx::before { transform: translateX(420%) skewX(-20deg); transition: transform 0.75s ease; }
+  .chip-store:hover .chip-fx::after { transform: none; transition-delay: 0.15s; }
+  .chip-drone:hover { transform: translateY(-5px); }
+  .chip-drone:hover .chip-fx::before { animation: chip-rec 1.6s steps(1) forwards; }
+  .chip-drone:hover .chip-fx::after { animation: chip-scan 0.75s ease-out 0.1s; }
+  .chip-home:hover .chip-fx::before { animation: chip-light 0.55s linear forwards; }
   .starter-alt:hover { color: var(--blue); }
   .starter-alt:hover span { transform: translateX(4px); }
   .faq-q:hover { color: var(--ark-white); }
@@ -797,6 +845,10 @@ body.eagle-active .svc-frame, body.eagle-active .work-card { border-color: var(-
 }
 
 /* ---- KEYFRAMES ---- */
+@keyframes chip-ripple { from { opacity: 0.7; transform: scale(0); } to { opacity: 0; transform: scale(1); } }
+@keyframes chip-rec { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0; } }
+@keyframes chip-scan { from { opacity: 0.9; transform: translateY(0); } to { opacity: 0; transform: translateY(46px); } }
+@keyframes chip-light { 0% { opacity: 0; } 15% { opacity: 1; } 30% { opacity: 0.25; } 45% { opacity: 1; } 60% { opacity: 0.5; } 100% { opacity: 1; } }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-up { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }

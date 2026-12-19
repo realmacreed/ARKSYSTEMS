@@ -50,13 +50,13 @@ function Typewriter() {
   );
 }
 
-// Each choice becomes the "What do you need?" line of the contact form.
+// Each choice becomes the "What do you need?" line of the contact form. `fx` picks its hover effect.
 const needs = [
-  { label: "A website", subject: "New website" },
-  { label: "An app", subject: "Application development" },
-  { label: "An online store", subject: "Online store" },
-  { label: "Drone footage", subject: "Drone recording" },
-  { label: "Smart home setup", subject: "Smart home setup" },
+  { label: "A Website", fx: "web", subject: "New website" },
+  { label: "An App", fx: "app", subject: "Application development" },
+  { label: "An Online Store", fx: "store", subject: "Online store" },
+  { label: "Drone Footage", fx: "drone", subject: "Drone recording" },
+  { label: "Smart Home Setup", fx: "home", subject: "Smart home setup" },
 ];
 
 const visionChars = [..."Your Vision."];
@@ -100,7 +100,7 @@ export default function Hero() {
           <p className="starter-label" id="starter-label"><span className="seq-num">{"//"}</span> Start a project. What do you need?</p>
           <div className="starter-chips" role="group" aria-labelledby="starter-label">
             {needs.map(n => (
-              <Link key={n.label} href="/contact" prefetch={false} className="chip" onClick={e => startProject(e, n.subject)}>{n.label}</Link>
+              <Link key={n.label} href="/contact" prefetch={false} className={`chip chip-${n.fx}`} onClick={e => startProject(e, n.subject)}><span className="chip-fx" aria-hidden="true" />{n.label}</Link>
             ))}
           </div>
           <Link href="/work" prefetch={false} className="starter-alt" onClick={e => goTo(e, "work")}>Or see our work <span aria-hidden="true">→</span></Link>
