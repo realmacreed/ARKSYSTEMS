@@ -556,7 +556,7 @@ section {
    windows are the same size. */
 @media (min-width: 901px) { .work-list > .reveal:nth-child(even) .work-item { grid-template-columns: 1fr 1.4fr; } }
 .work-list > .reveal:nth-child(even) .work-media { order: 2; margin: 0 0 0 6%; }
-.work-window { display: block; overflow: hidden; border-radius: 10px; border: 1px solid rgb(255 255 255 / 0.12); background: var(--win-bar); box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8); transition: border-color 0.3s, transform 0.5s var(--ease); }
+.work-window { display: block; overflow: hidden; border-radius: 10px; border: 1px solid rgb(255 255 255 / 0.12); background: var(--win-bar); box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.8); transition: transform 0.5s var(--ease); }
 /* Toolbar: window buttons on the left, the address centred in its own field. */
 .work-bar { display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 0.75rem; padding: 0.55rem 0.85rem; border-bottom: 1px solid rgb(0 0 0 / 0.4); }
 .work-dots { width: 46px; height: 11px; background: radial-gradient(circle at 5.5px 50%, var(--win-red) 0 5px, transparent 5.5px), radial-gradient(circle at 23px 50%, var(--win-yellow) 0 5px, transparent 5.5px), radial-gradient(circle at 40.5px 50%, var(--win-green) 0 5px, transparent 5.5px); }
@@ -577,9 +577,9 @@ section {
 .work-info { display: block; }
 .work-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
 .tag { font-family: var(--font-jetbrains), monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); background: var(--blue-dim); padding: 0.2rem 0.55rem; border: 1px solid rgb(var(--blue-rgb) / 0.18); }
-.work-title { font-family: var(--font-syne), sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.9rem; transition: color 0.25s; }
+.work-title { font-family: var(--font-syne), sans-serif; font-weight: 800; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 0.9rem; }
 .work-desc { color: var(--ark-muted); line-height: 1.7; margin-bottom: 1.5rem; }
-.work-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-jetbrains), monospace; font-size: var(--fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); transition: color 0.2s; }
+.work-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-jetbrains), monospace; font-size: var(--fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
 .work-arrow { display: inline-block; white-space: pre; transition: transform 0.4s var(--ease); }
 /* The arrow points at the window it opens. Where the window sits to the left, the link reads arrow-first. */
 @media (min-width: 901px) {
@@ -815,6 +815,12 @@ body.eagle-active .svc-frame, body.eagle-active .work-window { border-color: var
   background:
     radial-gradient(60vmax circle at 8% 0%, rgb(var(--blue-rgb) / 0.13), transparent 62%),
     radial-gradient(55vmax circle at 100% 100%, rgb(var(--yellow-rgb) / 0.05), transparent 60%);
+}
+
+/* ---- SCROLLING: hover effects pause while the page moves, so nothing fires as content passes under the cursor.
+   Touch screens are left alone: they have no hover, and a tap during a scroll should still land. ---- */
+@media (hover: hover) {
+  html.is-scrolling main { pointer-events: none; }
 }
 
 /* ---- HOVER (real pointers only, so nothing sticks after a tap) ---- */

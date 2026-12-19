@@ -51,6 +51,21 @@ export function GlobalUI() {
     };
   }, []);
 
+  // While the page is moving, content slides under a resting cursor and would fire hover effects one after
+  // another (services switching, portfolio windows starting to scroll). Mark the scroll so CSS can pause them.
+  useEffect(() => {
+    const root = document.documentElement;
+    let timer: ReturnType<typeof setTimeout> | undefined, moving = false;
+    const stop = () => { moving = false; root.classList.remove("is-scrolling"); };
+    const onScroll = () => {
+      if (!moving) { moving = true; root.classList.add("is-scrolling"); }
+      clearTimeout(timer);
+      timer = setTimeout(stop, 140);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(timer); stop(); };
+  }, []);
+
   return (
     <>
       <div ref={barRef} className="scroll-progress" aria-hidden="true" />
