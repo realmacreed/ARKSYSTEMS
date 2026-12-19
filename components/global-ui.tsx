@@ -55,15 +55,28 @@ export function GlobalUI() {
   // another (services switching, portfolio windows starting to scroll). Mark the scroll so CSS can pause them.
   useEffect(() => {
     const root = document.documentElement;
-    let timer: ReturnType<typeof setTimeout> | undefined, moving = false;
+    let timer: ReturnType<typeof setTimeout> | undefined, moving = false, pressed = false;
     const stop = () => { moving = false; root.classList.remove("is-scrolling"); };
     const onScroll = () => {
+      // A held button means a drag, such as selecting text past the edge of the screen. Leave that alone.
+      if (pressed) return;
       if (!moving) { moving = true; root.classList.add("is-scrolling"); }
       clearTimeout(timer);
       timer = setTimeout(stop, 140);
     };
+    const down = () => { pressed = true; }, up = () => { pressed = false; };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(timer); stop(); };
+    window.addEventListener("pointerdown", down, { passive: true });
+    window.addEventListener("pointerup", up, { passive: true });
+    window.addEventListener("pointercancel", up, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+      clearTimeout(timer);
+      stop();
+    };
   }, []);
 
   return (

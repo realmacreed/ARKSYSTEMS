@@ -20,6 +20,14 @@ The site for ARK Systems LLC, live at https://ark-techsystems.com.
 - `public/photos/`: service photos from StockSnap (CC0), cropped to 960x600 and 640x400 WebP, plus `work-*` screenshots of the portfolio sites (whole home page at 960px and 640px wide, and a phone view). Retake those when a client site changes. Keep them out of `public/services/`: a folder with a section's name shadows that section's address.
 - Prices live in `components/pricing.tsx`, `components/services.tsx`, and one answer in `components/faq.tsx`. Change all three together.
 
+## Keeping it smooth
+
+These came out of tracing the page, so check with a trace before undoing one:
+
+- The hero is still at rest. No endless animations there.
+- Effects animate `transform` and `opacity` only. Fading a colour or a border redraws the element on every frame.
+- Hover effects pause while the page scrolls (`html.is-scrolling`, set in `components/global-ui.tsx`). Without that, content sliding under a resting cursor fires them one after another.
+
 ## Commands
 
 ```bash
