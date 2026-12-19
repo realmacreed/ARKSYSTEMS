@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { goTo, startProject } from "@/lib/scroll";
 
 const phrases = [
@@ -99,10 +100,10 @@ export default function Hero() {
           <p className="starter-label" id="starter-label"><span className="seq-num">{"//"}</span> Start a project. What do you need?</p>
           <div className="starter-chips" role="group" aria-labelledby="starter-label">
             {needs.map(n => (
-              <a key={n.label} href="/contact" className="chip" onClick={e => startProject(e, n.subject)}>{n.label}</a>
+              <Link key={n.label} href="/contact" prefetch={false} className="chip" onClick={e => startProject(e, n.subject)}>{n.label}</Link>
             ))}
           </div>
-          <a href="/work" className="starter-alt" onClick={e => goTo(e, "work")}>Or see our work <span aria-hidden="true">→</span></a>
+          <Link href="/work" prefetch={false} className="starter-alt" onClick={e => goTo(e, "work")}>Or see our work <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

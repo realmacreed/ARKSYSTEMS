@@ -80,7 +80,7 @@ export default function Nav() {
               <a href={"/" + id} onClick={e => nav(e, id)} aria-current={active === id ? "true" : undefined}>{label}</a>
             </li>
           ))}
-          <li><a href="/contact" onClick={e => nav(e, "contact")} className="btn-nav">Get a Quote</a></li>
+          <li><Link href="/contact" prefetch={false} onClick={e => nav(e, "contact")} className="btn-nav">Get a Quote</Link></li>
         </ul>
         <button
           type="button"
@@ -100,7 +100,7 @@ export default function Nav() {
             <span className="menu-num">0{i + 1}</span>{label}
           </a>
         ))}
-        <a href="/contact" onClick={e => nav(e, "contact")} className="btn-primary menu-cta">Get a Quote</a>
+        <Link href="/contact" prefetch={false} onClick={e => nav(e, "contact")} className="btn-primary menu-cta">Get a Quote</Link>
       </div>
     </>
   );

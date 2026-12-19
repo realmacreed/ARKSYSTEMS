@@ -12,6 +12,7 @@ The site for ARK Systems LLC, live at https://ark-techsystems.com.
 
 - `app/layout.tsx`: fonts, metadata, viewport.
 - `app/page.tsx`: puts the sections in order.
+- `app/[section]/page.tsx`: builds the same page at `/services`, `/pricing` and the other section addresses, so a refresh or shared link works without a host rewrite. Add new section ids to its list.
 - `components/`: one file per section (hero, services, work, process, pricing, about, faq, contact, footer), plus shared pieces (`reveal`, `spotlight-grid`, `global-ui`, `logo-mark`).
 - `lib/scroll.ts`: `navTo`, `goTo`, and `startProject` (pre-fills the contact form). Every internal link uses these.
 - `lib/site.ts`: business details used in more than one place.
