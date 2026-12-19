@@ -1,48 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./reveal";
+import { EMAIL } from "@/lib/site";
 
-type BtnState = { text: string; disabled: boolean; style: React.CSSProperties };
-const DEFAULT_BTN: BtnState = { text: "Send Message →", disabled: false, style: {} };
+const ENDPOINT = "https://formspree.io/f/mwvazowd";
+
+type Status = "idle" | "sending" | "sent" | "error";
+const buttonText: Record<Status, string> = {
+  idle: "Send Message →",
+  sending: "Sending...",
+  sent: "Message Sent ✓",
+  error: "Failed. Try Again",
+};
+const statusText: Record<Status, string> = {
+  idle: "",
+  sending: "",
+  sent: "Thanks. We got your message and will reply right away.",
+  error: `That didn't go through. Try again, or email ${EMAIL} directly.`,
+};
+
+const info = [
+  { label: "Location", value: "Sterling Heights, MI" },
+  { label: "Availability", value: "Currently accepting new clients" },
+  { label: "Response Time", value: "Instant" },
+];
 
 export default function Contact() {
-  const [btn, setBtn] = useState<BtnState>(DEFAULT_BTN);
+  const [status, setStatus] = useState<Status>("idle");
+  const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(reset.current), []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    setBtn({ text: "Sending...", disabled: true, style: {} });
+    clearTimeout(reset.current);
+    setStatus("sending");
     try {
-      const res = await fetch("https://formspree.io/f/mwvazowd", {
-        method: "POST", body: new FormData(form), headers: { Accept: "application/json" },
-      });
-      if (res.ok) {
-        setBtn({ text: "Message Sent ✓", disabled: true, style: { background: "#10b981" } });
-        form.reset();
-        setTimeout(() => setBtn(DEFAULT_BTN), 3500);
-      } else throw new Error();
+      const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      form.reset();
+      setStatus("sent");
+      reset.current = setTimeout(() => setStatus("idle"), 6000);
     } catch {
-      setBtn({ text: "Failed. Try Again", disabled: false, style: { background: "#ef4444" } });
-      setTimeout(() => setBtn(DEFAULT_BTN), 3000);
+      setStatus("error");
+      reset.current = setTimeout(() => setStatus("idle"), 6000);
     }
   }
+
+  const busy = status === "sending" || status === "sent";
 
   return (
     <section id="contact">
       <Reveal className="section-header">
-        <span className="section-num">// <span className="seq-num">04</span> / Contact</span>
+        <span className="section-num">{"//"} <span className="seq-num">07</span> / Contact</span>
         <h2 className="section-title">Start a Project.</h2>
         <p className="section-sub">Tell us what you&apos;re building. We&apos;ll take it from there.</p>
       </Reveal>
       <div className="contact-layout">
         <Reveal className="contact-info">
-          {[
-            { label: "Email", value: "info@ark-techsystems.com" },
-            { label: "Location", value: "Sterling Heights, MI" },
-            { label: "Availability", value: "Currently accepting new clients" },
-            { label: "Response Time", value: "Within 24–48 hours" },
-          ].map(({ label, value }) => (
+          <div className="contact-item">
+            <div className="contact-label">Email</div>
+            <a className="contact-value contact-email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          {info.map(({ label, value }) => (
             <div key={label} className="contact-item">
               <div className="contact-label">{label}</div>
               <div className="contact-value">{value}</div>
@@ -51,25 +72,30 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={100}>
           <form className="contact-form" onSubmit={handleSubmit}>
+            {/* Honeypot: hidden from people, bots fill it in and Formspree drops the submission. */}
+            <input className="form-trap" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label" htmlFor="name">Name</label>
-                <input className="form-input" type="text" id="name" name="name" placeholder="Your name" required />
+                <input className="form-input" type="text" id="name" name="name" placeholder="Your name" autoComplete="name" maxLength={100} required />
               </div>
               <div className="form-group">
                 <label className="form-label" htmlFor="email">Email</label>
-                <input className="form-input" type="email" id="email" name="email" placeholder="your@email.com" required />
+                <input className="form-input" type="email" id="email" name="email" placeholder="your@email.com" autoComplete="email" inputMode="email" maxLength={254} required />
               </div>
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="subject">What do you need?</label>
-              <input className="form-input" type="text" id="subject" name="subject" placeholder="e.g. New website, Shopify store, redesign..." />
+              <input className="form-input" type="text" id="subject" name="subject" placeholder="e.g. New website, Shopify store, redesign..." maxLength={150} />
             </div>
             <div className="form-group">
               <label className="form-label" htmlFor="message">Tell us more</label>
-              <textarea className="form-textarea" id="message" name="message" placeholder="Share details, timeline, budget, or questions..." required />
+              <textarea className="form-textarea" id="message" name="message" placeholder="Share details, timeline, budget, or questions..." maxLength={5000} required />
             </div>
-            <button type="submit" className="btn-submit" disabled={btn.disabled} style={btn.style}>{btn.text}</button>
+            <div className="form-actions">
+              <button type="submit" className="btn-submit" data-status={status} disabled={busy}>{buttonText[status]}</button>
+              <p className="form-status" data-status={status} role="status" aria-live="polite">{statusText[status]}</p>
+            </div>
           </form>
         </Reveal>
       </div>

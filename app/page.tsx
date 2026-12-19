@@ -2,7 +2,10 @@ import Nav from "@/components/nav";
 import Hero from "@/components/hero";
 import Services from "@/components/services";
 import Work from "@/components/work";
+import Process from "@/components/process";
+import Pricing from "@/components/pricing";
 import About from "@/components/about";
+import Faq from "@/components/faq";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 
@@ -12,13 +15,12 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <hr className="section-divider" />
         <Services />
-        <hr className="section-divider" />
         <Work />
-        <hr className="section-divider" />
+        <Process />
+        <Pricing />
         <About />
-        <hr className="section-divider" />
+        <Faq />
         <Contact />
       </main>
       <Footer />

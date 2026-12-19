@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { navTo } from "@/lib/scroll";
+import { goTo, startProject } from "@/lib/scroll";
 
 const phrases = [
   "You run the business.",
@@ -11,12 +11,21 @@ const phrases = [
   "Sites that actually convert.",
 ];
 
-function useTypewriter() {
+function Typewriter() {
   const [text, setText] = useState("");
   useEffect(() => {
-    let phraseIdx = 0, charIdx = 0, deleting = false;
     let t: ReturnType<typeof setTimeout>;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      t = setTimeout(() => setText(phrases[2]), 0);
+      return () => clearTimeout(t);
+    }
+    let phraseIdx = 0, charIdx = 0, deleting = false, inView = true;
+    // Stop typing while the hero is scrolled away, so the rest of the page scrolls with nothing running.
+    const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; });
+    const hero = document.getElementById("hero");
+    if (hero) io.observe(hero);
     function type() {
+      if (!inView) { t = setTimeout(type, 400); return; }
       const phrase = phrases[phraseIdx];
       if (!deleting) {
         setText(phrase.slice(0, ++charIdx));
@@ -28,46 +37,49 @@ function useTypewriter() {
       t = setTimeout(type, deleting ? 35 : 60);
     }
     t = setTimeout(type, 1000);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); io.disconnect(); };
   }, []);
-  return text;
+  return (
+    <p className="hero-terminal">
+      <span className="sr-only">{phrases[0]} {phrases[1]}</span>
+      <span aria-hidden="true">
+        <span className="prompt">&gt;</span>{text}<span className="cursor-blink" />
+      </span>
+    </p>
+  );
 }
 
-const visionText = "Your Vision.";
-const visionChars = [...visionText];
+// Each choice becomes the "What do you need?" line of the contact form.
+const needs = [
+  { label: "A website", subject: "New website" },
+  { label: "An app", subject: "Application development" },
+  { label: "An online store", subject: "Online store" },
+  { label: "Drone footage", subject: "Drone recording" },
+  { label: "Smart home setup", subject: "Smart home setup" },
+];
+
+const visionChars = [..."Your Vision."];
 
 export default function Hero() {
-  const text = useTypewriter();
   const [filling, setFilling] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const visionRef = useRef<HTMLSpanElement>(null);
   const touchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(touchTimer.current), []);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    const hero = heroRef.current;
-    if (!hero) return;
-    const onMove = (e: MouseEvent) => {
-      const { left, top, width, height } = hero.getBoundingClientRect();
-      const x = (e.clientX - left) / width - 0.5;
-      const y = (e.clientY - top) / height - 0.5;
-      if (contentRef.current) contentRef.current.style.transform = `translate(${x * 14}px,${y * 10}px)`;
-    };
-    const onLeave = () => {
-      if (contentRef.current) contentRef.current.style.transform = "";
-    };
-    hero.addEventListener("mousemove", onMove);
-    hero.addEventListener("mouseleave", onLeave);
-    return () => { hero.removeEventListener("mousemove", onMove); hero.removeEventListener("mouseleave", onLeave); };
+    // Per-letter stagger for the fill.
+    visionRef.current?.querySelectorAll<HTMLElement>(".vc").forEach((el, i) => el.style.setProperty("--vi", String(i)));
+    if (matchMedia("(hover: hover)").matches) return;
+    // Touch screens can't hover, so play the fill once on load.
+    const on = setTimeout(() => setFilling(true), 1500);
+    const off = setTimeout(() => setFilling(false), 3600);
+    return () => { clearTimeout(on); clearTimeout(off); clearTimeout(touchTimer.current); };
   }, []);
 
   return (
-    <section id="hero" ref={heroRef}>
+    <section id="hero">
       <div className="hero-grid-bg" />
       <div className="hero-orb" />
-      <div ref={contentRef} className="hero-content">
-        <div className="hero-label">Sterling Heights, MI &nbsp;·&nbsp; Web Design &amp; Development</div>
+      <div className="hero-content">
         <h1
           className="hero-title"
           onMouseEnter={() => setFilling(true)}
@@ -76,27 +88,22 @@ export default function Hero() {
           onTouchEnd={() => { touchTimer.current = setTimeout(() => setFilling(false), 600); }}
         >
           <span className="line-1">We Build</span>
-          <span className={`line-2${filling ? " vision-filling" : ""}`} id="heroVision">
+          <span ref={visionRef} className={filling ? "line-2 vision-filling" : "line-2"} aria-label="Your Vision.">
             {visionChars.map((ch, i) => (
-              <span key={i} className="vc" style={{ "--vi": i } as React.CSSProperties}>
-                {ch === " " ? " " : ch}
-              </span>
+              <span key={i} className="vc" data-ch={ch === " " ? "\u00A0" : ch} aria-hidden="true">{ch === " " ? "\u00A0" : ch}</span>
             ))}
           </span>
         </h1>
-        <div className="hero-terminal">
-          <span className="prompt">&gt;</span>
-          <span>{text}</span>
-          <span className="cursor-blink" />
+        <Typewriter />
+        <div className="starter">
+          <p className="starter-label" id="starter-label"><span className="seq-num">{"//"}</span> Start a project. What do you need?</p>
+          <div className="starter-chips" role="group" aria-labelledby="starter-label">
+            {needs.map(n => (
+              <a key={n.label} href="/contact" className="chip" onClick={e => startProject(e, n.subject)}>{n.label}</a>
+            ))}
+          </div>
+          <a href="/work" className="starter-alt" onClick={e => goTo(e, "work")}>Or see our work <span aria-hidden="true">→</span></a>
         </div>
-        <div className="hero-ctas">
-          <a href="/work" onClick={e => { e.preventDefault(); navTo("work"); history.pushState(null, "", "/work"); }} className="btn-primary">View Our Work</a>
-          <a href="/contact" onClick={e => { e.preventDefault(); navTo("contact"); history.pushState(null, "", "/contact"); }} className="btn-outline">Get a Quote</a>
-        </div>
-      </div>
-      <div className="scroll-indicator">
-        <div className="scroll-line" />
-        Scroll
       </div>
     </section>
   );

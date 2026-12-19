@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARK Systems website
 
-## Getting Started
+The site for ARK Systems LLC, live at https://ark-techsystems.com.
 
-First, run the development server:
+## Stack
+
+- Next.js static export (`output: "export"`), React 19. No server, no database.
+- One stylesheet: `app/globals.css`. No Tailwind, no CSS modules, no inline styles.
+- Fonts through `next/font`: Syne (headings), JetBrains Mono (labels), Chakra Petch (body).
+
+## Layout
+
+- `app/layout.tsx`: fonts, metadata, viewport.
+- `app/page.tsx`: puts the sections in order.
+- `components/`: one file per section (hero, services, work, process, pricing, about, faq, contact, footer), plus shared pieces (`reveal`, `spotlight-grid`, `global-ui`, `logo-mark`).
+- `lib/scroll.ts`: `navTo`, `goTo`, and `startProject` (pre-fills the contact form). Every internal link uses these.
+- `lib/site.ts`: business details used in more than one place.
+- `public/photos/`: service photos from StockSnap (CC0), cropped to 960x600 and 640x400 WebP. Keep them out of `public/services/`: a folder with a section's name shadows that section's address.
+- Prices live in `components/pricing.tsx`, `components/services.tsx`, and one answer in `components/faq.tsx`. Change all three together.
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # local dev server on http://localhost:3000
+npm run lint
+npm run build   # writes the static site to out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Render static site, publishing `out/`. It deploys when `main` on GitHub changes. The local branch is `master`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git push origin master:main
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`render.yaml` holds the intended security headers and the `/*` to `/index.html` rewrite that makes section URLs such as `/services` load. Check that Render is actually applying them: `curl -sI https://ark-techsystems.com` should show a `content-security-policy` header.

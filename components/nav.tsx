@@ -1,70 +1,107 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { navTo } from "@/lib/scroll";
+import Link from "next/link";
+import { navTo, goTo } from "@/lib/scroll";
+import { LogoMark } from "./logo-mark";
 
 const links = [
   { id: "services", label: "Services" },
   { id: "work", label: "Work" },
+  { id: "process", label: "Process" },
+  { id: "pricing", label: "Pricing" },
   { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
+  { id: "faq", label: "FAQ" },
 ];
+
+const pathId = () => window.location.pathname.replace(/^\/+|\/+$/g, "");
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const init = window.location.pathname.replace(/^\//, "");
-    if (init) setTimeout(() => navTo(init), 150);
-    const onPop = () => navTo(window.location.pathname.replace(/^\//, ""));
+    const init = pathId();
+    const t = init ? setTimeout(() => navTo(init), 150) : undefined;
+    const onPop = () => navTo(pathId());
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Whichever section crosses the middle of the screen is the current one.
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main > section[id]").forEach(s => io.observe(s));
+
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onOutside = (e: MouseEvent) => {
-      const t = e.target as Element;
-      if (!t.closest("#mobileMenu") && !t.closest("#hamburger")) setOpen(false);
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const desktop = matchMedia("(min-width: 1121px)");
+    document.body.classList.add("menu-open");
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.body.classList.remove("menu-open");
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", close);
     };
-    document.addEventListener("click", onOutside);
-    return () => document.removeEventListener("click", onOutside);
   }, [open]);
 
   function nav(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
-    e.preventDefault();
-    navTo(id);
-    history.pushState(null, "", id ? "/" + id : "/");
+    goTo(e, id);
     setOpen(false);
   }
 
   return (
     <>
-      <nav>
-        <a href="/" onClick={e => nav(e, "")} className="nav-logo">
-          ARK <span className="blue">SYSTEMS</span>
-          <span className="glitch-r" aria-hidden="true">ARK SYSTEMS</span>
-          <span className="glitch-b" aria-hidden="true">ARK SYSTEMS</span>
-        </a>
+      <nav className={scrolled || open ? "is-scrolled" : undefined}>
+        <Link href="/" onClick={e => nav(e, "")} className="nav-logo" aria-label="ARK Systems, back to top">
+          <LogoMark className="logo-mark" />
+          <span className="nav-word">
+            ARK <span className="blue">SYSTEMS</span>
+            <span className="glitch-r" aria-hidden="true">ARK SYSTEMS</span>
+            <span className="glitch-b" aria-hidden="true">ARK SYSTEMS</span>
+          </span>
+        </Link>
         <ul className="nav-links">
           {links.map(({ id, label }) => (
-            <li key={id}><a href={"/" + id} onClick={e => nav(e, id)}>{label}</a></li>
+            <li key={id}>
+              <a href={"/" + id} onClick={e => nav(e, id)} aria-current={active === id ? "true" : undefined}>{label}</a>
+            </li>
           ))}
           <li><a href="/contact" onClick={e => nav(e, "contact")} className="btn-nav">Get a Quote</a></li>
         </ul>
-        <button id="hamburger" className="hamburger" onClick={() => setOpen(o => !o)} aria-label="Menu">
+        <button
+          type="button"
+          className={open ? "hamburger is-open" : "hamburger"}
+          onClick={() => setOpen(o => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobileMenu"
+        >
           <span /><span /><span />
         </button>
       </nav>
 
-      {open && (
-        <div id="mobileMenu" className="mobile-menu">
-          {links.map(({ id, label }) => (
-            <a key={id} href={"/" + id} onClick={e => nav(e, id)}>{label}</a>
-          ))}
-          <a href="/contact" onClick={e => nav(e, "contact")} className="btn-nav" style={{ alignSelf: "flex-start" }}>Get a Quote</a>
-        </div>
-      )}
+      <div id="mobileMenu" className={open ? "mobile-menu is-open" : "mobile-menu"} inert={!open}>
+        {links.map(({ id, label }, i) => (
+          <a key={id} href={"/" + id} onClick={e => nav(e, id)} className="menu-link">
+            <span className="menu-num">0{i + 1}</span>{label}
+          </a>
+        ))}
+        <a href="/contact" onClick={e => nav(e, "contact")} className="btn-primary menu-cta">Get a Quote</a>
+      </div>
     </>
   );
 }
