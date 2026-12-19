@@ -36,7 +36,7 @@ export default function About() {
             <h2 className="section-title">Built Unique.</h2>
           </div>
           <div className="about-body">
-            <p>ARK Systems is a Sterling Heights, MI web agency focused on building digital products that actually perform. We don&apos;t do cookie-cutter. Every project is designed from the ground up to match your goals, your audience, and your brand.</p>
+            <p>ARK Systems is a Sterling Heights, MI technology company focused on building digital products that actually perform. We don&apos;t do cookie-cutter. Every project is designed from the ground up to match your goals, your audience, and your brand.</p>
             <p>We work with everyone from solo entrepreneurs launching their first site to established businesses ready to modernize their online presence. If it lives on the internet, we can build it better.</p>
             <p>Fast turnaround, direct communication, and zero bloated agency overhead. Just solid work at a fair price.</p>
           </div>

@@ -33,7 +33,7 @@ const services = [
     title: "Smart Home Setup",
     price: "Custom quote",
     photo: "smart-home-apartment-city-view",
-    desc: "Full smart home installation and integration. Lighting, security, climate, and automation, all configured to work together seamlessly. We set it up, walk you through it, and make sure everything just works.",
+    desc: "Full smart home installation and integration. Lighting, climate, and automation, all configured to work together seamlessly. We set it up, walk you through it, and make sure everything just works.",
   },
 ];
 
