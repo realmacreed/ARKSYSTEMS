@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Reveal } from "./reveal";
 import { EMAIL } from "@/lib/site";
 
@@ -16,7 +16,7 @@ const buttonText: Record<Status, string> = {
 const statusText: Record<Status, string> = {
   idle: "",
   sending: "",
-  sent: "Thanks. We got your message and will reply right away.",
+  sent: "Thanks. Your message came through. Expect a reply right away.",
   error: `That didn't go through. Try again, or email ${EMAIL} directly.`,
 };
 
@@ -28,34 +28,35 @@ const info = [
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
-  const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(reset.current), []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    clearTimeout(reset.current);
+    // Spaces alone are not an answer: empty the field and let the browser point at it.
+    for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]")) {
+      if (!field.value.trim()) { field.value = ""; field.reportValidity(); return; }
+    }
     setStatus("sending");
     try {
       const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
       form.reset();
       setStatus("sent");
-      reset.current = setTimeout(() => setStatus("idle"), 6000);
     } catch {
       setStatus("error");
-      reset.current = setTimeout(() => setStatus("idle"), 6000);
     }
   }
 
   const busy = status === "sending" || status === "sent";
+  // The result stays put until the visitor starts typing again, so a failed send never loses its fallback address.
+  const clearResult = () => { if (status === "sent" || status === "error") setStatus("idle"); };
 
   return (
     <section id="contact">
       <Reveal className="section-header">
         <span className="section-num">{"//"} <span className="seq-num">07</span> / Contact</span>
         <h2 className="section-title">Start a Project.</h2>
-        <p className="section-sub">Tell us what you&apos;re building. We&apos;ll take it from there.</p>
+        <p className="section-sub">Tell me what you&apos;re building. I&apos;ll take it from there.</p>
       </Reveal>
       <div className="contact-layout">
         <Reveal className="contact-info">
@@ -71,7 +72,7 @@ export default function Contact() {
           ))}
         </Reveal>
         <Reveal delay={100}>
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <form className="contact-form" onSubmit={handleSubmit} onInput={clearResult}>
             {/* Honeypot: hidden from people, bots fill it in and Formspree drops the submission. */}
             <input className="form-trap" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-row">
@@ -89,7 +90,7 @@ export default function Contact() {
               <input className="form-input" type="text" id="subject" name="subject" placeholder="e.g. New website, Shopify store, redesign..." maxLength={150} />
             </div>
             <div className="form-group">
-              <label className="form-label" htmlFor="message">Tell us more</label>
+              <label className="form-label" htmlFor="message">Tell me more</label>
               <textarea className="form-textarea" id="message" name="message" placeholder="Share details, timeline, budget, or questions..." maxLength={5000} required />
             </div>
             <div className="form-actions">

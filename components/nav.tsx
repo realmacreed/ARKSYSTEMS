@@ -88,7 +88,7 @@ export default function Nav() {
 
       <div id="mobileMenu" className={open ? "mobile-menu is-open" : "mobile-menu"} inert={!open}>
         {links.map(({ id, label }, i) => (
-          <SectionLink key={id} to={id} onNavigate={close} className="menu-link">
+          <SectionLink key={id} to={id} onNavigate={close} className="menu-link" aria-current={active === id ? "true" : undefined}>
             <span className="menu-num">0{i + 1}</span>{label}
           </SectionLink>
         ))}
