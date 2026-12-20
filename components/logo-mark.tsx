@@ -2,8 +2,8 @@
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 48 48" aria-hidden="true">
-      <path className="mark-legs" d="M19.5 4h9L46 44H36L24 16.6 12 44H2z" />
-      <path className="mark-key" d="M22.5 28h3l7 16h-17z" />
+      <path className="mark-legs" d="M20.5 4h7L45 44H37L24 14.3 11 44H3z" />
+      <path className="mark-key" d="M22.5 25.7h3l8 18.3h-19z" />
     </svg>
   );
 }
